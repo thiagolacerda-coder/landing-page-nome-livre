@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Receba um diagnóstico financeiro completo em seu nome e descubra como limpar seu CPF, aumentar seu score e conseguir aprovação de crédito." />
+  <meta property="og:title" content="Nome Livre — Guarde seu CPF" />
+  <meta property="og:description" content="Limpa Nome, SPC, Boa Vista. Resultado em dias." />
+  <title>Nome Livre — Guarde seu CPF</title>
+
+  <!-- Fontes Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Design System CSS -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+       ============================================================ -->
+  <header>
+    <nav class="navbar" role="navigation" aria-label="Navegação principal">
+      <div class="container">
+        <div class="navbar__inner">
+
+          <!-- Logo -->
+          <a href="#" class="navbar__logo" aria-label="Início">
+            <div class="navbar__logo-icon">🛡️</div>
+            <span>Nome Livre<span style="color:var(--color-accent)">.</span></span>
+          </a>
+
+          <!-- Links desktop -->
+          <ul class="navbar__links">
+            <li><a href="#vantagens">Vantagens</a></li>
+            <li><a href="#depoimentos">Depoimentos</a></li>
+          </ul>
+
+          <!-- CTA desktop -->
+          <div class="navbar__cta">
+            <button class="btn btn-primary js-open-checkout" style="padding:10px 22px; font-size:0.9rem;">
+              Adquirir Agora
+            </button>
+          </div>
+
+          <!-- Burger mobile -->
+          <button class="navbar__burger" aria-label="Abrir menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu mobile -->
+      <nav class="mobile-nav" aria-label="Menu mobile">
+        <a href="#vantagens">Vantagens</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#faq">Dúvidas</a>
+        <button class="btn btn-primary js-open-checkout" style="width:100%; margin-top:8px;">
+          Adquirir Agora
+        </button>
+      </nav>
+    </nav>
+  </header>
+
+
+  <!-- ============================================================
+       HERO
+       ============================================================ -->
+  <section class="hero" aria-label="Chamada principal">
+    <!-- Decorações de fundo -->
+    <div class="hero__deco-1" aria-hidden="true"></div>
+    <div class="hero__deco-2" aria-hidden="true"></div>
+    <div class="hero__deco-3" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="hero__inner">
+
+        <!-- Conteúdo -->
+        <div class="hero__content">
+
+
+          <h1 class="hero__title">
+            Descubra como regularizar seu <span class="line-yellow">CPF</span>
+            e voltar a ter crédito no mercado.
+          </h1>
+
+          <p class="hero__subtitle">
+            Curso completo que ensina como consultar, negociar e solicitar a exclusão de registros de forma legal e segura.
+          </p>
+
+          <div class="hero__actions">
+            <button class="btn btn-primary btn-lg js-pulse js-open-checkout">
+              🔍 Adquirir Agora →
+            </button>
+          </div>
+
+          <div class="hero__badges">
+            <span class="badge badge-glass"> Seguro</span>
+            <span class="badge badge-glass"> Rápido</span>
+            <span class="badge badge-glass"> Fácil</span>
+            <span class="badge badge-glass"> 100% Online</span>
+          </div>
+        </div>
+
+        <!-- Visual card flutuante -->
+        <div class="hero__visual">
+
+
+          <!-- Card principal -->
+          <div class="hero-card" role="img" aria-label="Preview do relatório financeiro">
+            <div class="hero-card__header">
+              <div>
+                <p class="hero-card__label">Relatório Financeiro</p>
+                <p style="font-size:.8rem; opacity:.7; margin-top:2px;">João Silva • CPF: ***.***.123-**</p>
+              </div>
+              <div class="hero-card__chip">ATIVO</div>
+            </div>
+
+            <!-- Score -->
+            <div class="hero-card__score">
+              <p class="score-value">720</p>
+              <p class="score-label">Score de crédito</p>
+              <div class="score-bar">
+                <div class="score-bar__fill"></div>
+              </div>
+              <p style="font-size:.7rem; opacity:.6;">Bom • Acima da média</p>
+            </div>
+
+            <!-- Itens do relatório -->
+            <div class="hero-card__items">
+              <div class="hero-card__item">
+                <span>Serasa</span>
+                <span class="status-ok">✓ Limpo</span>
+              </div>
+              <div class="hero-card__item">
+                <span>SPC</span>
+                <span class="status-ok">✓ Limpo</span>
+              </div>
+              <div class="hero-card__item">
+                <span>Boa Vista</span>
+                <span class="status-ok">✓ Limpo</span>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       TRUST STRIP — Parceiros e birôs
+       ============================================================ -->
+  <section class="section-trust" aria-label="Parceiros e birôs de crédito">
+    <div class="container">
+      <p class="trust-strip__label"></p>
+      <div class="trust-strip">
+        <img src="LogoBoaVista.png" height="30">
+        <img src="LogoSPC.png" height="25">
+        <img src="Logo-da-serasa-768x432.png" height="40">
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       VANTAGENS / FEATURES
+       ============================================================ -->
+  <section class="section section-features" id="vantagens" aria-labelledby="vantagens-title">
+    <div class="container">
+
+      <div class="section-header">
+        <p class="tag">Por que nos escolher</p>
+        <h2 class="heading-lg" id="vantagens-title">
+          O que você vai aprender<br>
+          no curso com a <span class="highlight-blue">Nome Livre</span>
+        </h2>
+        <p>Tudo que você precisa para entender e melhorar sua saúde financeira em um único lugar.</p>
+      </div>
+
+      <div class="features-grid">
+
+        <div class="card-feature animate-on-scroll animate-delay-1">
+          <div class="card-feature__icon">📊</div>
+          <h3 class="card-feature__title">Como consultar seu CPF no SPC, Serasa e Boa Vista</h3>
+        </div>
+
+        <div class="card-feature animate-on-scroll animate-delay-1">
+          <div class="card-feature__icon">📋</div>
+          <h3 class="card-feature__title">Como aumentar seu Score</h3>
+        </div>
+
+        <div class="card-feature animate-on-scroll animate-delay-2">
+          <div class="card-feature__icon">🚨</div>
+          <h3 class="card-feature__title">Como identificar cobranças indevidas</h3>
+        </div>
+
+      </div>
+
+      <!-- CTA após features -->
+      <div style="text-align:center; margin-top:var(--space-10)">
+        <button class="btn btn-primary js-open-checkout" style="font-size:1.1rem;">
+          Quero Adquirir Agora →
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       DEPOIMENTOS
+       ============================================================ -->
+  <section class="section section-testimonials" id="depoimentos" aria-labelledby="depoimentos-title">
+    <div class="container">
+
+      <div class="testimonials-header-row">
+        <div>
+          <p class="tag" style="display:inline-flex; align-items:center; gap:8px; background:var(--color-primary-bg); color:var(--color-primary); font-size:0.7rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:8px 16px; border-radius:999px; margin-bottom:16px;">
+             O que dizem sobre nós
+          </p>
+          <h2 class="heading-lg" id="depoimentos-title">
+            Veja o que dizem sobre o<br>
+            <span class="highlight-blue">Limpa Nome - Nome Livre</span>
+          </h2>
+        </div>
+        <div class="testimonials-rating">
+          <div class="stars">★★★★★</div>
+          <p class="rating-number">4.9</p>
+          <p class="rating-count">+2.400 avaliações</p>
+        </div>
+      </div>
+
+      <div class="testimonials-grid">
+
+        <div class="card-testimonial animate-on-scroll animate-delay-1">
+          <span class="card-testimonial__quote" aria-hidden="true">"</span>
+          <div class="card-testimonial__stars">★★★★★</div>
+          <p class="card-testimonial__text">
+            Eu estava perdido sem saber por onde começar para resolver minhas pendências. O guia explicou de forma simples como consultar meu CPF e entender exatamente o que precisava ser feito. Consegui organizar minhas dívidas e já estou vendo melhora na minha situação.
+          </p>
+          <div class="card-testimonial__author">
+            <div class="avatar">MA</div>
+            <div>
+              <p class="author-name">Marcos A.</p>
+              <p class="author-info">São Paulo · SP</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-testimonial animate-on-scroll animate-delay-2">
+          <span class="card-testimonial__quote" aria-hidden="true">"</span>
+          <div class="card-testimonial__stars">★★★★★</div>
+          <p class="card-testimonial__text">
+            O que mais gostei foi a clareza das informações. O passo a passo é direto e fácil de entender, mesmo para quem não tem muito conhecimento sobre crédito. Me ajudou a identificar uma cobrança que já estava quitada e eu não sabia que podia solicitar a exclusão.
+          </p>
+          <div class="card-testimonial__author">
+            <div class="avatar">JL</div>
+            <div>
+              <p class="author-name">Juliana R.</p>
+              <p class="author-info">Belo Horizonte · MG</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-testimonial animate-on-scroll animate-delay-2">
+          <span class="card-testimonial__quote" aria-hidden="true">"</span>
+          <div class="card-testimonial__stars">★★★★★</div>
+          <p class="card-testimonial__text">
+            Eu já tinha tentado resolver minhas pendências antes, mas não sabia exatamente por onde começar. O curso me mostrou como consultar corretamente meu CPF, entender as anotações e identificar o que realmente precisava ser negociado. Depois de aplicar o passo a passo, consegui organizar minha situação com muito mais clareza.
+          </p>
+          <div class="card-testimonial__author">
+            <div class="avatar">JL</div>
+            <div>
+              <p class="author-name">Ricardo S.</p>
+              <p class="author-info">Recife/PE</p>
+            </div>
+          </div>
+        </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       BENEFÍCIOS (App features list)
+       ============================================================ -->
+  <section class="section section-benefits" id="beneficios" aria-labelledby="beneficios-title">
+    <div class="container">
+      <div class="benefits-inner">
+
+        <!-- Lista de benefícios -->
+        <div>
+          <p class="tag" style="display:inline-flex; align-items:center; gap:8px; background:var(--color-primary-bg); color:var(--color-primary); font-size:0.7rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:8px 16px; border-radius:999px; margin-bottom:20px;">
+             O que você recebe
+          </p>
+          <h2 class="heading-lg" id="beneficios-title" style="margin-bottom:var(--space-8)">
+            Regularize seu nome<br>
+            financeira <span class="highlight-blue">reconquiste seu crédito</span>
+          </h2>
+
+          <div class="benefits-list animate-on-scroll">
+
+            <div class="benefit-item">
+              <div class="benefit-item__icon">🧹</div>
+              <div>
+                <p class="benefit-item__title">Limpe seu nome <span style="background:var(--color-success-bg); color:var(--color-success); font-size:0.7rem; padding:2px 8px; border-radius:999px; font-weight:700; margin-left:6px;">Plano Basico</span></p>
+                <p class="benefit-item__text">Acesse o guia passo a passo para limpar seu nome no Serasa, SPC e Boa Vista, dentro do seu prazo.</p>
+              </div>
+            </div>
+
+            <div class="benefit-item">
+              <div class="benefit-item__icon">📈</div>
+              <div>
+                <p class="benefit-item__title">Aumente seu Score</p>
+                <p class="benefit-item__text">Aprenda a melhorar sua pontuação de Score de Serasa no menor tempo possível.</p>
+              </div>
+            </div>
+
+            <div class="benefit-item">
+              <div class="benefit-item__icon">⚖️</div>
+              <div>
+                <p class="benefit-item__title">Remoção de Protestos, Judiciais e Execuções</p>
+                <p class="benefit-item__text">Retire e cancele suas notas de protesto de cartório e processos judiciais.</p>
+              </div>
+            </div>
+
+          </div>
+
+
+        </div>
+
+        <!-- Stats visuais -->
+        <div class="stats-visual animate-on-scroll">
+
+          <div class="stat-item">
+            <div class="stat-item__icon">👥</div>
+            <div>
+              <p class="stat-item__value">
+                <span data-target="12400" data-suffix="+">0+</span>
+              </p>
+              <p class="stat-item__label">pessoas já consultaram</p>
+            </div>
+          </div>
+
+          <div class="stat-item">
+            <div class="stat-item__icon">⭐</div>
+            <div>
+              <p class="stat-item__value">4.9/5</p>
+              <p class="stat-item__label">avaliação média dos clientes</p>
+            </div>
+          </div>
+
+          <div class="stat-item">
+            <div class="stat-item__icon">📈</div>
+            <div>
+              <p class="stat-item__value">
+                <span data-target="87" data-suffix="%">0%</span>
+              </p>
+              <p class="stat-item__label">melhoraram o score em 60 dias</p>
+            </div>
+          </div>
+
+
+          <!-- CTA dentro da coluna de stats -->
+          <div style="text-align:center; margin-top:var(--space-4)">
+            <button class="btn btn-primary js-open-checkout" style="width:100%;">
+              Adquirir Agora →
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CTA AZUL — Seção de conversão principal
+       ============================================================ -->
+  <section class="section section-cta" aria-labelledby="cta-title">
+    <div class="container">
+      <div class="cta-inner">
+
+        <div class="cta-content animate-on-scroll">
+          <h2 class="heading-lg" id="cta-title">
+            Está com o nome sujo<br>
+            e score baixo?
+          </h2>
+          <p style="margin-top:var(--space-4); margin-bottom:var(--space-6)">
+            Curso informativo e educacional
+          </p>
+          <ul style="display:flex; flex-direction:column; gap:10px;">
+            <li style="display:flex; align-items:center; gap:10px; font-size:0.95rem; opacity:.9;">
+              <span style="color:var(--color-accent); font-size:1.1rem;">✓</span>
+              Diagnóstico completo em seu CPF
+            </li>
+            <li style="display:flex; align-items:center; gap:10px; font-size:0.95rem; opacity:.9;">
+              <span style="color:var(--color-accent); font-size:1.1rem;">✓</span>
+              Entenda como limpar seu nome
+            </li>
+            <li style="display:flex; align-items:center; gap:10px; font-size:0.95rem; opacity:.9;">
+              <span style="color:var(--color-accent); font-size:1.1rem;">✓</span>
+              Receba acesso imediato
+            </li>
+            <li style="display:flex; align-items:center; gap:10px; font-size:0.95rem; opacity:.9;">
+              <span style="color:var(--color-accent); font-size:1.1rem;">✓</span>
+              Aplique o passo a passo para regularizar seu CPF
+            </li>
+          </ul>
+        </div>
+
+        <!-- Caixa de preço / CTA -->
+        <div class="cta-box animate-on-scroll animate-delay-2">
+          <p class="cta-box__price">Plano Basico</p>
+          <p class="cta-box__value"><sup>R$</sup>19<span style="font-size:2rem;">,90</span></p>
+          <p><em>Incluso: SPC, Serasa e Boa Vista.</em></p>
+
+          <button class="btn btn-primary cta-box__btn js-open-checkout">
+            🔒 Adquirir Agora
+          </button>
+
+          <div style="margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.15);">
+            <p style="font-size:0.75rem; opacity:.6;">Você será redirecionado para o Mercado Pago — ambiente seguro e criptografado.</p>
+          </div>
+        </div>
+        <br>
+
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__top">
+
+        <div>
+          <div class="footer__logo">
+            <span>Nome Livre<span style="color:var(--color-accent)">.</span></span>
+          </div>
+          <p class="footer__desc">
+            Plataforma de diagnóstico financeiro para proteção e recuperação do seu crédito no Brasil.
+          </p>
+          <p style="font-size:var(--text-xs); margin-top:var(--space-4); opacity:.4;">CNPJ: 00.000.000/0001-00</p>
+        </div>
+
+        <div class="footer__col">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="#vantagens">Vantagens</a></li>
+            <li><a href="#depoimentos">Depoimentos</a></li>
+            <li><a href="#como-funciona">Como funciona</a></li>
+            <li><a href="#faq">Perguntas frequentes</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Termos de uso</a></li>
+            <li><a href="#">Política de privacidade</a></li>
+            <li><a href="#">Política de reembolso</a></li>
+            <li><a href="#">LGPD</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4>Suporte</h4>
+          <ul>
+            <li><a href="mailto:suporte@guardcpf.com.br">suporte@guardcpf.com.br</a></li>
+            <li><a href="#">WhatsApp</a></li>
+            <li><a href="#">Central de ajuda</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 Nome Livre. Todos os direitos reservados.</p>
+        <p>🔒 Site seguro · SSL · Mercado Pago · LGPD</p>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- Scripts — carregados no final para melhor performance -->
+  <script src="js/main.js"></script>
+  <script src="js/checkout.js"></script>
+
+</body>
+</html>

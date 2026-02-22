@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Área de Membros — Como Limpar Seu Nome</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Design tokens do projeto -->
+  <link rel="stylesheet" href="css/tokens.css" />
+
+  <style>
+    /* ============================================================
+       BASE
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      font-family: 'Nunito Sans', sans-serif;
+      background: #11998e;
+      color: #38ef7d;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+    button { cursor: pointer; font-family: inherit; border: none; }
+
+    /* ============================================================
+       LAYOUT PRINCIPAL
+       ============================================================ */
+    .app {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      grid-template-rows: 64px 1fr;
+      min-height: 100vh;
+    }
+
+    /* ============================================================
+       TOPBAR
+       ============================================================ */
+    .topbar {
+      grid-column: 1 / -1;
+      background: #161B22;
+      border-bottom: 1px solid #008106;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar__logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1.15rem;
+      color: #11998e;
+    }
+
+    .topbar__logo-icon {
+      width: 34px; height: 34px;
+      background: linear-gradient(135deg, #11998e, #38ef7d);
+      box-shadow: inset 0 0 100px rgba(0,0,0,0.15);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+
+    .topbar__logo span.accent { color: #11998e; }
+
+    .topbar__course {
+      font-size: 0.8rem;
+      color: #11998e;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .topbar__course strong {
+      color: #E6EDF3;
+      font-weight: 700;
+    }
+
+    .topbar__right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .topbar__progress-pill {
+      background: rgba(34, 204, 0, 0.15);
+      border: 1px solid rgba(0, 102, 204, 0.35);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-family: 'Nunito', sans-serif;
+      color: #58A6FF;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0066CC, #22AAFF);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 0.8rem;
+      color: rgb(255, 255, 255);
+      flex-shrink: 0;
+    }
+
+    
+
+    /* ============================================================
+       SIDEBAR
+       ============================================================ */
+    .sidebar {
+      background: #161B22;
+      border-right: 1px solid #30363D;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #30363D transparent;
+      padding-bottom: 40px;
+    }
+
+    .sidebar::-webkit-scrollbar { width: 4px; }
+    .sidebar::-webkit-scrollbar-track { background: transparent; }
+    .sidebar::-webkit-scrollbar-thumb { background: #30363D; border-radius: 2px; }
+
+    .sidebar__header {
+      padding: 20px 20px 12px;
+      border-bottom: 1px solid #21262D;
+    }
+
+    .sidebar__title {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      color: #8B949E;
+      margin-bottom: 4px;
+    }
+
+    .sidebar__subtitle {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #E6EDF3;
+      line-height: 1.3;
+    }
+
+    /* Barra de progresso da sidebar */
+    .sidebar__progress {
+      padding: 12px 20px;
+      border-bottom: 1px solid #11998e;
+    }
+
+    .sidebar__prog-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 0.72rem;
+      color: #8B949E;
+    }
+
+    .sidebar__prog-label strong { color: #58A6FF; font-family: 'Nunito', sans-serif; font-weight: 800; }
+
+    .prog-bar {
+      width: 100%;
+      height: 6px;
+      background: #21262D;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .prog-bar__fill {
+      height: 100%;
+      background: linear-gradient(90deg, #11998e, #38ef7d);
+      border-radius: 999px;
+      transition: width 0.8s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* Lista de aulas */
+    .lesson-list {
+      padding: 8px 0;
+    }
+
+    .lesson-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px 10px 20px;
+      cursor: pointer;
+      border-left: 3px solid transparent;
+      transition: background 180ms, border-color 180ms;
+      position: relative;
+    }
+
+    .lesson-item:hover { background: rgba(255,255,255,.04); }
+
+    .lesson-item.active {
+      background: rgba(0, 102, 204, 0.12);
+      border-left-color: #38ef7d;
+    }
+
+    .lesson-item.completed .lesson-num { background: #238636; color: white; }
+    .lesson-item.locked { opacity: .45; pointer-events: none; }
+
+    .lesson-num {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: #21262D;
+      border: 1.5px solid #11998e;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.72rem;
+      color: #8B949E;
+      flex-shrink: 0;
+      transition: background 200ms, color 200ms;
+    }
+
+    .lesson-item.active .lesson-num {
+      background: #0066CC;
+      border-color: #0066CC;
+      color: white;
+    }
+
+    .lesson-info { flex: 1; min-width: 0; }
+
+    .lesson-name {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: #11998e;
+      line-height: 1.3;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .lesson-item.active .lesson-name { color: #58A6FF; }
+
+    .lesson-meta {
+      font-size: 0.68rem;
+      color: #6E7681;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .lesson-status {
+      font-size: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       MAIN CONTENT
+       ============================================================ */
+    .main {
+      overflow-y: auto;
+      background: #0D1117;
+    }
+
+    /* Banner de boas-vindas */
+    .welcome-banner {
+      background: linear-gradient(135deg, #0c645d 0%, #10532e 50%, #0D1117 100%);
+      padding: 32px 40px;
+      border-bottom: 1px solid #21262D;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .welcome-banner::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: 120px;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      background: rgba(0, 102, 204, 0.08);
+      pointer-events: none;
+    }
+    .welcome-banner::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; right: -40px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: rgba(34, 170, 255, 0.05);
+      pointer-events: none;
+    }
+
+    .welcome-text { position: relative; z-index: 1; }
+
+    .welcome-text h1 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .welcome-text h1 .name { color: #FFD600; }
+
+    .welcome-text p { font-size: 0.88rem; color: #8B949E; }
+
+    .welcome-stats {
+      display: flex;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+    }
+
+    .stat-chip {
+      background: rgba(255,255,255,.05);
+      border: 1px solid #30363D;
+      border-radius: 12px;
+      padding: 12px 18px;
+      text-align: center;
+      min-width: 90px;
+    }
+
+    .stat-chip__value {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1.5rem;
+      line-height: 1;
+      color: #58A6FF;
+    }
+    .stat-chip__label { font-size: 0.65rem; color: #6E7681; margin-top: 4px; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+
+    /* ============================================================
+       ÁREA DO PLAYER / CONTEÚDO DA AULA
+       ============================================================ */
+    .content-area {
+      padding: 32px 40px;
+      max-width: 900px;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: #6E7681;
+      margin-bottom: 20px;
+    }
+    .breadcrumb span { color: #8B949E; }
+    .breadcrumb .current { color: #58A6FF; font-weight: 700; }
+    .breadcrumb .sep { color: #30363D; }
+
+    /* Cabeçalho da aula */
+    .lesson-header {
+      margin-bottom: 28px;
+    }
+
+    .lesson-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 102, 204, 0.15);
+      border: 1px solid rgba(0, 102, 204, 0.3);
+      color: #58A6FF;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .lesson-title {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: clamp(1.3rem, 3vw, 1.85rem);
+      color: #fff;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .lesson-desc {
+      font-size: 0.9rem;
+      color: #8B949E;
+      line-height: 1.65;
+      max-width: 680px;
+    }
+
+    /* Conteúdo da aula (texto, bullet, etc.) */
+    .lesson-content {
+      background: #161B22;
+      border: 1px solid #21262D;
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+    }
+
+    .lesson-content h3 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      color: #E6EDF3;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lesson-content h3::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #21262D;
+    }
+
+    .lesson-content p {
+      font-size: 0.88rem;
+      color: #8B949E;
+      line-height: 1.75;
+      margin-bottom: 14px;
+    }
+
+    .lesson-content ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .lesson-content ul li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.87rem;
+      color: #C9D1D9;
+      line-height: 1.5;
+    }
+
+    .lesson-content ul li::before {
+      content: '▸';
+      color: #0066CC;
+      font-size: 0.75rem;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    /* Destaque / callout */
+    .callout {
+      background: rgba(0, 102, 204, 0.08);
+      border: 1px solid rgba(0, 102, 204, 0.25);
+      border-left: 3px solid #0066CC;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 0.85rem;
+      color: #8B949E;
+      line-height: 1.6;
+    }
+    .callout strong { color: #58A6FF; }
+
+    .callout--warn {
+      background: rgba(255, 214, 0, 0.06);
+      border-color: rgba(255, 214, 0, 0.2);
+      border-left-color: #FFD600;
+    }
+    .callout--warn strong { color: #FFD600; }
+
+    .callout--success {
+      background: rgba(35, 134, 54, 0.08);
+      border-color: rgba(35, 134, 54, 0.25);
+      border-left-color: #3FB950;
+    }
+    .callout--success strong { color: #3FB950; }
+
+    /* Lista de documentos */
+    .doc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .doc-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #0D1117;
+      border: 1px solid #21262D;
+      border-radius: 10px;
+      padding: 12px 16px;
+      transition: border-color 180ms, background 180ms;
+    }
+    .doc-item:hover { border-color: #30363D; background: #161B22; }
+
+    .doc-icon {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: rgba(0, 102, 204, 0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .doc-name {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.83rem;
+      color: #C9D1D9;
+    }
+    .doc-sub { font-size: 0.7rem; color: #6E7681; margin-top: 1px; }
+
+    .doc-check {
+      margin-left: auto;
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      border: 2px solid #30363D;
+      background: transparent;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem;
+      cursor: pointer;
+      transition: all 180ms;
+      flex-shrink: 0;
+    }
+    .doc-item.checked .doc-check {
+      background: #238636;
+      border-color: #238636;
+      color: white;
+    }
+
+    /* Steps numerados */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0066CC, #22AAFF);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 0.8rem;
+      color: white;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0,102,204,.35);
+    }
+
+    .step-body h4 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #E6EDF3;
+      margin-bottom: 4px;
+    }
+    .step-body p { font-size: 0.82rem; color: #8B949E; line-height: 1.6; }
+
+    /* ============================================================
+       NAVEGAÇÃO ENTRE AULAS
+       ============================================================ */
+    .lesson-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 24px 0 8px;
+      border-top: 1px solid #21262D;
+      margin-top: 8px;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #161B22;
+      border: 1px solid #30363D;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.83rem;
+      color: #C9D1D9;
+      cursor: pointer;
+      transition: all 200ms;
+    }
+    .nav-btn:hover { background: #21262D; border-color: #58A6FF; color: #58A6FF; }
+    .nav-btn:disabled { opacity: .35; pointer-events: none; }
+
+    .nav-btn--next {
+      background: linear-gradient(135deg, #0066CC, #22AAFF);
+      border: none;
+      color: white;
+      box-shadow: 0 4px 16px rgba(0,102,204,.35);
+    }
+    .nav-btn--next:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,102,204,.5); color: white; }
+
+    .complete-btn {
+      width: 100%;
+      background: #238636;
+      border: none;
+      border-radius: 10px;
+      padding: 14px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: white;
+      cursor: pointer;
+      margin-bottom: 20px;
+      transition: transform 200ms, box-shadow 200ms, background 200ms;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .complete-btn:hover { background: #2EA043; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(35,134,54,.4); }
+    .complete-btn.done { background: #238636; opacity: .7; pointer-events: none; }
+
+    /* ============================================================
+       MOBILE TOGGLE
+       ============================================================ */
+    .sidebar-toggle {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid #30363D;
+      border-radius: 8px;
+      padding: 6px 12px;
+      color: #C9D1D9;
+      font-size: 0.78rem;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+    }
+
+    /* ============================================================
+       ANIMAÇÕES
+       ============================================================ */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .content-area { animation: fadeIn .4s ease both; }
+    .lesson-header { animation: fadeInUp .4s ease .05s both; }
+    .video-player  { animation: fadeInUp .4s ease .10s both; }
+    .lesson-content { animation: fadeInUp .4s ease .15s both; }
+
+    /* ============================================================
+       RESPONSIVO
+       ============================================================ */
+    @media (max-width: 900px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar {
+        display: none;
+        position: fixed;
+        top: 64px; left: 0; bottom: 0;
+        width: 280px;
+        z-index: 40;
+        box-shadow: 8px 0 32px rgba(0,0,0,.5);
+      }
+      .sidebar.open { display: block; }
+      .sidebar-toggle { display: flex; }
+      .welcome-stats { display: none; }
+      .welcome-banner { padding: 24px 20px; }
+      .content-area { padding: 24px 20px; }
+      .topbar__course { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .lesson-content { padding: 20px; }
+      .lesson-nav { flex-direction: column; }
+      .nav-btn, .nav-btn--next { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ============================================================
+       TOPBAR
+       ============================================================ -->
+  <header class="topbar">
+    <div class="topbar__logo">
+      <div class="topbar__logo-icon">🛡️</div>
+      <span>Nome Livre<span class="accent"></span></span>
+    </div>
+
+    <div class="topbar__course">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Abrir menu">
+        ☰ Aulas
+      </button>
+      <span style="color:#30363D">|</span>
+      <strong>Como Limpar Seu Nome</strong>
+      <span>· Módulo 1</span>
+    </div>
+
+    <div class="topbar__right">
+      <div class="topbar__progress-pill" id="topbar-prog">
+        📈 <span id="prog-text">0% concluído</span>
+      </div>
+      <div class="avatar" id="user-avatar" title="Meu perfil">U</div>
+    </div>
+  </header>
+
+
+  <!-- ============================================================
+       SIDEBAR
+       ============================================================ -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="sidebar__header">
+      <p class="sidebar__title">Módulo 1</p>
+      <p class="sidebar__subtitle">Como Limpar Seu Nome e Recuperar Crédito</p>
+    </div>
+
+    <div class="sidebar__progress">
+      <div class="sidebar__prog-label">
+        <span>Seu progresso</span>
+        <strong id="sidebar-prog-text">0 / 5 aulas</strong>
+      </div>
+      <div class="prog-bar">
+        <div class="prog-bar__fill" id="prog-bar" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <nav class="lesson-list" id="lesson-list" role="list">
+      <!-- Gerado por JS -->
+    </nav>
+
+  </aside>
+
+
+  <!-- ============================================================
+       MAIN
+       ============================================================ -->
+  <main class="main" id="main">
+
+    <!-- Banner de boas-vindas -->
+    <div class="welcome-banner">
+      <div class="welcome-text">
+        <h1>Bem-vindo(a), <span class="name" id="user-name">Aluno</span>! 👋</h1>
+        <p>Você está no caminho certo para limpar seu nome e recuperar seu crédito.</p>
+      </div>
+      <div class="welcome-stats">
+        <div class="stat-chip">
+          <div class="stat-chip__value" id="stat-done">0</div>
+          <div class="stat-chip__label">Concluídas</div>
+        </div>
+        <div class="stat-chip">
+          <div class="stat-chip__value">5</div>
+          <div class="stat-chip__label">Total</div>
+        </div>
+        <div class="stat-chip">
+          <div class="stat-chip__value" id="stat-pct">0%</div>
+          <div class="stat-chip__label">Progresso</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Conteúdo da aula — injetado por JS -->
+    <div id="lesson-view"></div>
+
+  </main>
+</div>
+
+
+<script>
+/* ============================================================
+   DADOS DO CURSO
+   ============================================================ */
+const AULAS = [
+  {
+    id: 1,
+    titulo: 'Introdução — Por que as restrições são indevidas?',
+    subtitulo: 'Aula 1 · Introdução',
+    duracao: '8 min',
+    tag: '🎓 Introdução',
+    descricao: 'Entenda os bastidores do sistema de crédito brasileiro e por que muitas restrições no seu CPF podem ser ilegais ou abusivas — e como isso é a sua maior arma.',
+    conteudo: `
+      <div class="lesson-content">
+        <h3>📌 O que você vai aprender</h3>
+        <p>Antes de qualquer ação, você precisa entender o sistema. A maioria das pessoas sente que "deve e pronto" — mas a realidade é bem diferente. Muitas restrições no CPF são <strong style="color:#58A6FF">ilegais, prescritas ou indevidas</strong> por razões que o mercado financeiro jamais vai te contar.</p>
+
+        <ul>
+          <li>O que é uma restrição de crédito e como ela é inserida</li>
+          <li>Quais os tipos: negativação, protesto, execução judicial</li>
+          <li>Prazo de prescrição da dívida — quando ela caduca legalmente</li>
+          <li>Dívidas prescritas que ainda aparecem ilegalmente no Serasa</li>
+          <li>Cobrança vexatória: o que é e quando você pode processar</li>
+        </ul>
+
+        <h3>O que é uma dívida prescrita?</h3>
+        <p>Dívida prescrita é aquela cujo prazo legal para cobrança judicial expirou. De forma geral, no Brasil, a maioria das dívidas prescreve em 5 anos, contados a partir do vencimento. Após esse período:</p>
+
+        <ul>
+          <li>A empresa não pode mais cobrar judicialmente</li>
+          <li>O registro não pode permanecer nos órgãos de proteção ao crédito além desse prazo</li>
+          <li>O débito pode continuar existindo, mas com limitações legais de cobrança</li>
+        </ul>
+
+        <p>É importante destacar que prescrição não significa que a dívida desaparece automaticamente, mas que ela perde a possibilidade de cobrança judicial após o prazo legal.</p>
+
+        <p>Este curso ensina como identificar possíveis inconsistências, entender prazos legais e quais passos seguir para solicitar a correção quando aplicável.</p>
+
+        <div class="callout callout--warn">
+          <strong>⚠️ Importante:</strong> No Brasil, a dívida prescreve em 5 anos dependendo do tipo — mas muitas empresas continuam cobrando e negativando <em>mesmo assim</em>. Isso é ilegal e você tem direito a indenização.
+        </div>
+
+        <h3>⚖️ Seus direitos garantidos por lei</h3>
+        <ul>
+          <li>CDC (Código de Defesa do Consumidor) — Art. 42: proibição de cobrança vexatória</li>
+          <li>Lei nº 8.078/90 — limitação do prazo de negativação (máx. 5 anos)</li>
+          <li>Súmula 323 do STJ — negativação prescrita = dano moral automático</li>
+          <li>LGPD — seu direito à correção e exclusão de dados incorretos</li>
+        </ul>
+
+        <div class="callout callout--success">
+          <strong>✅ Conclusão:</strong> Antes de pagar qualquer dívida, verifique se ela ainda é válida, se o prazo não prescreveu e se a negativação seguiu todas as normas legais. Nas próximas aulas você vai aprender como fazer isso na prática.
+        </div>
+      </div>
+    `,
+  },
+  {
+    id: 2,
+    titulo: 'Todos os documentos que serão necessários',
+    subtitulo: 'Aula 2 · Documentação',
+    duracao: '22 min',
+    tag: '📄 Documentação',
+    descricao: 'Liste e organize todos os documentos necessários antes de começar o processo. Estar preparado evita atrasos e aumenta suas chances de sucesso.',
+    conteudo: `
+      <div class="lesson-content">
+        <h3>📋 Lista de documentos essenciais</h3>
+        <p>Antes de qualquer ação — judicial ou extrajudicial — reúna os documentos abaixo. Clique no ✓ para marcar os que já possui:</p>
+
+        <div class="doc-list" id="doc-list">
+
+          <div class="doc-item" data-doc="rg">
+            <div class="doc-icon">🪪</div>
+            <div>
+              <p class="doc-name">RG ou CNH (frente e verso)</p>
+              <p class="doc-sub">Documento de identificação com foto</p>
+            </div>
+            <button class="doc-check" aria-label="Marcar como obtido">✓</button>
+          </div>
+
+          <div class="doc-item" data-doc="cpf">
+            <div class="doc-icon">📋</div>
+            <div>
+              <p class="doc-name">CPF (comprovante ou número)</p>
+              <p class="doc-sub">Pode ser obtido no site da Receita Federal</p>
+            </div>
+            <button class="doc-check" aria-label="Marcar como obtido">✓</button>
+          </div>
+
+          <div class="doc-item" data-doc="comprovante">
+            <div class="doc-icon">🏠</div>
+            <div>
+              <p class="doc-name">Comprovante de residência</p>
+              <p class="doc-sub">Conta de água, luz, internet (máx. 3 meses)</p>
+            </div>
+            <button class="doc-check" aria-label="Marcar como obtido">✓</button>
+          </div>
+
+          <div class="doc-item" data-doc="extrato">
+            <div class="doc-icon">📊</div>
+            <div>
+              <p class="doc-name">Extrato Serasa completo (print/PDF)</p>
+              <p class="doc-sub">Será ensinado na Aula 3 como obter</p>
+            </div>
+            <button class="doc-check" aria-label="Marcar como obtido">✓</button>
+          </div>
+
+          <div class="doc-item" data-doc="contrato">
+            <div class="doc-icon">📝</div>
+            <div>
+              <p class="doc-name">Contrato ou boleto original da dívida</p>
+              <p class="doc-sub">Se você tiver — aumenta muito sua chance(opcional)</p>
+            </div>
+            <button class="doc-check" aria-label="Marcar como obtido">✓</button>
+          </div>
+
+          <div class="doc-item" data-doc="email">
+            <div class="doc-icon">📧</div>
+            <div>
+              <p class="doc-name">E-mail ativo para cadastros</p>
+              <p class="doc-sub">Para acesso ao e-CAC, PROCON digital, etc.</p>
+            </div>
+            <button class="doc-check" aria-label="Marcar como obtido">✓</button>
+          </div>
+
+          <div class="doc-item" data-doc="declaracao">
+            <div class="doc-icon">📃</div>
+            <div>
+              <p class="doc-name">Liminar</p>
+              <p class="doc-sub">Gerada automaticamente — ensinado na Aula 3</p>
+            </div>
+            <button class="doc-check" aria-label="Marcar como obtido">✓</button>
+          </div>
+
+        </div>
+
+        <div class="callout" style="margin-top:20px">
+          <strong>💡 Dica:</strong> Digitalize tudo em PDF antes de começar. Aplicativos como <strong>Adobe Scan</strong> ou o próprio celular (iOS/Android) fazem isso gratuitamente.
+        </div>
+      </div>
+    `,
+  },
+  {
+    id: 3,
+    titulo: 'Como puxar o extrato Serasa e os prints necessários',
+    subtitulo: 'Aula 3 · Serasa & Birôs',
+    duracao: '25 min',
+    tag: '📊 Serasa',
+    descricao: 'Aprenda passo a passo como acessar seu extrato completo no Serasa, SPC e Boa Vista — e quais prints servirão como prova em eventual ação judicial.',
+    conteudo: `
+      <div class="lesson-content">
+        <h3>🔍 Acessando o Serasa passo a passo</h3>
+
+        <div class="step-list">
+
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <h4>Acesse serasa.com.br/consulta-gratuita</h4>
+              <p>Na área de "Consulta Gratuita" do Serasa, faça login com CPF e senha. Se não tiver conta, o cadastro é 100% gratuito e leva menos de 2 minutos.</p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <h4>Clique em "Meu CPF" → "Dívidas e Pendencias"</h4>
+              <p>Acesse o painel completo do seu CPF. Você verá score, histórico de pagamentos, dívidas ativas e protestos registrados.</p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <h4>Faça os prints de CADA dívida</h4>
+              <p>Para cada restrição, capture: nome da empresa credora, valor, data de inclusão e código de referência. Esses dados são essenciais para a ação.</p>
+              <p>Deixe todos os prints salvos em uma pasta separada</p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <h4>Salve o extrato em PDF</h4>
+              <p>Clique em "Exportar" ou use Ctrl+P → "Salvar como PDF" no navegador. Guarde o arquivo com data no nome: <em>extrato-serasa-2025-02-21.pdf</em></p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">5</div>
+            <div class="step-body">
+              <h4>Repita no SPC e Boa Vista</h4>
+              <p>Acesse os links e aplicativos abaixo para verificar se há restrições adicionais nesses birôs — cada um pode ter informações diferentes.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="callout callout--warn" style="margin-top:20px">
+          <strong>⚠️ Atenção com o prazo:</strong> Ao verificar as datas de inclusão de cada dívida, calcule quantos anos já se passaram. Dívidas com <strong>mais de 5 anos</strong> não podem mais aparecer no Serasa — mesmo que ainda sejam cobradas.
+        </div>
+      </div>
+
+      <!-- ======================================================
+           BOTÃO DE DOWNLOAD DA LIMINAR
+           ====================================================== -->
+      <div style="
+        background: linear-gradient(135deg, #0D1F3C 0%, #0A1628 100%);
+        border: 1px solid rgba(255, 214, 0, 0.3);
+        border-left: 4px solid #FFD600;
+        border-radius: 14px;
+        padding: 24px 24px;
+        margin-bottom: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+      ">
+        <div style="display:flex; align-items:center; gap:16px;">
+          <div style="
+            width: 52px; height: 52px;
+            background: rgba(255,214,0,.12);
+            border: 1px solid rgba(255,214,0,.3);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+          ">📄</div>
+          <div>
+            <p style="font-family:'Nunito',sans-serif; font-weight:900; font-size:0.95rem; color:#fff; margin-bottom:3px;">
+              Modelo de Liminar — Exclusão de Negativação Indevida
+            </p>
+            <p style="font-size:0.75rem; color:#8B949E; line-height:1.5;">
+              Documento oficial para download · Editável no Word · Atualize com seus dados pessoais
+            </p>
+          
+
+
+          </div>
+        </div>
+        <a
+          href="https://drive.google.com/file/d/1pqgK56kH7C6LvdlDS4anrV9kTV_L40qN/view?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+          id="btn-download-liminar"
+          style="
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #FFD600;
+            color: #1A1A1A;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            font-size: 0.88rem;
+            padding: 12px 22px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+            box-shadow: 0 4px 20px rgba(255,214,0,.35);
+            transition: transform 200ms, box-shadow 200ms;
+            text-decoration: none;
+            flex-shrink: 0;
+          "
+          onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 28px rgba(255,214,0,.55)'"
+          onmouseout="this.style.transform='';this.style.boxShadow='0 4px 20px rgba(255,214,0,.35)'"
+        >
+          ⬇️ Baixar Liminar
+        </a>
+
+            <ol>
+              <li>Baixe o arquivo em PDF</li>
+              <li>Imprima a folha</li>
+              <li>Preencha todos os seus dados</li>
+              <li>Escaneie a folha</li>
+              
+            </ol>
+      </div>
+
+      <!-- ======================================================
+           CARDS DOS BIRÔS — Serasa, SPC, Boa Vista
+           ====================================================== -->
+      <div class="lesson-content">
+        <h3>🏦 Acesse os birôs de crédito</h3>
+        <p style="font-size:.87rem;color:#8B949E;line-height:1.65;margin-bottom:20px;">
+          Consulte cada birô separadamente — as informações podem ser diferentes em cada um.
+          Use os botões de site e aplicativo para acessar diretamente.
+        </p>
+
+        <!-- SERASA -->
+        <div style="
+          background: #0D1117;
+          border: 1px solid #21262D;
+          border-radius: 12px;
+          padding: 18px 20px;
+          margin-bottom: 12px;
+          transition: border-color 180ms;
+        " onmouseover="this.style.borderColor='#30363D'" onmouseout="this.style.borderColor='#21262D'">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+            <div style="display:flex; align-items:center; gap:14px;">
+              <div style="
+                width:44px; height:44px; border-radius:10px;
+                background: linear-gradient(135deg,#1A3A1A,#2E7D32);
+                display:flex; align-items:center; justify-content:center;
+                font-size:1.2rem; flex-shrink:0;
+              ">📊</div>
+              <div>
+                <p style="font-family:'Nunito',sans-serif;font-weight:800;font-size:0.95rem;color:#E6EDF3;margin-bottom:2px;">Serasa</p>
+                <p style="font-size:0.72rem;color:#6E7681;">Consulte score, dívidas e histórico completo</p>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a href="https://www.serasa.com.br/area-cliente/meu-cpf/pendencias" target="_blank" rel="noopener" style="
+                display:inline-flex; align-items:center; gap:6px;
+                background:#161B22; border:1px solid #30363D;
+                color:#C9D1D9; font-family:'Nunito',sans-serif; font-weight:700;
+                font-size:0.78rem; padding:8px 14px; border-radius:8px;
+                text-decoration:none; transition:all 180ms; white-space:nowrap;
+              " onmouseover="this.style.borderColor='#58A6FF';this.style.color='#58A6FF'" onmouseout="this.style.borderColor='#30363D';this.style.color='#C9D1D9'">
+                🌐 Site
+              </a>
+              <a href="https://play.google.com/store/apps/details?id=br.com.serasaexperian.consumidor" target="_blank" rel="noopener" style="
+                display:inline-flex; align-items:center; gap:6px;
+                background:#161B22; border:1px solid #30363D;
+                color:#C9D1D9; font-family:'Nunito',sans-serif; font-weight:700;
+                font-size:0.78rem; padding:8px 14px; border-radius:8px;
+                text-decoration:none; transition:all 180ms; white-space:nowrap;
+              " onmouseover="this.style.borderColor='#3FB950';this.style.color='#3FB950'" onmouseout="this.style.borderColor='#30363D';this.style.color='#C9D1D9'">
+                🤖 Android
+              </a>
+              <a href="https://apps.apple.com/br/app/serasa-consulta-cpf-e-score/id1102452668" target="_blank" rel="noopener" style="
+                display:inline-flex; align-items:center; gap:6px;
+                background:#161B22; border:1px solid #30363D;
+                color:#C9D1D9; font-family:'Nunito',sans-serif; font-weight:700;
+                font-size:0.78rem; padding:8px 14px; border-radius:8px;
+                text-decoration:none; transition:all 180ms; white-space:nowrap;
+              " onmouseover="this.style.borderColor='#6E40C9';this.style.color='#A371F7'" onmouseout="this.style.borderColor='#30363D';this.style.color='#C9D1D9'">
+                🍎 iPhone
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- SPC BRASIL -->
+        <div style="
+          background: #0D1117;
+          border: 1px solid #21262D;
+          border-radius: 12px;
+          padding: 18px 20px;
+          margin-bottom: 12px;
+          transition: border-color 180ms;
+        " onmouseover="this.style.borderColor='#30363D'" onmouseout="this.style.borderColor='#21262D'">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+            <div style="display:flex; align-items:center; gap:14px;">
+              <div style="
+                width:44px; height:44px; border-radius:10px;
+                background: linear-gradient(135deg,#1A2A3A,#1565C0);
+                display:flex; align-items:center; justify-content:center;
+                font-size:1.2rem; flex-shrink:0;
+              ">🔍</div>
+              <div>
+                <p style="font-family:'Nunito',sans-serif;font-weight:800;font-size:0.95rem;color:#E6EDF3;margin-bottom:2px;">SPC Brasil</p>
+                <p style="font-size:0.72rem;color:#6E7681;">Consulta gratuita de CPF e negativações</p>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a href="https://www.spcbrasil.org.br" target="_blank" rel="noopener" style="
+                display:inline-flex; align-items:center; gap:6px;
+                background:#161B22; border:1px solid #30363D;
+                color:#C9D1D9; font-family:'Nunito',sans-serif; font-weight:700;
+                font-size:0.78rem; padding:8px 14px; border-radius:8px;
+                text-decoration:none; transition:all 180ms; white-space:nowrap;
+              " onmouseover="this.style.borderColor='#58A6FF';this.style.color='#58A6FF'" onmouseout="this.style.borderColor='#30363D';this.style.color='#C9D1D9'">
+                🌐 Site
+              </a>
+              <a href="https://play.google.com/store/apps/details?id=br.com.spc.consumidor&hl=en-US" target="_blank" rel="noopener" style="
+                display:inline-flex; align-items:center; gap:6px;
+                background:#161B22; border:1px solid #30363D;
+                color:#C9D1D9; font-family:'Nunito',sans-serif; font-weight:700;
+                font-size:0.78rem; padding:8px 14px; border-radius:8px;
+                text-decoration:none; transition:all 180ms; white-space:nowrap;
+              " onmouseover="this.style.borderColor='#3FB950';this.style.color='#3FB950'" onmouseout="this.style.borderColor='#30363D';this.style.color='#C9D1D9'">
+                🤖 Android
+              </a>
+              <a href="https://apps.apple.com/br/app/spc-consumidor/id1323674644" target="_blank" rel="noopener" style="
+                display:inline-flex; align-items:center; gap:6px;
+                background:#161B22; border:1px solid #30363D;
+                color:#C9D1D9; font-family:'Nunito',sans-serif; font-weight:700;
+                font-size:0.78rem; padding:8px 14px; border-radius:8px;
+                text-decoration:none; transition:all 180ms; white-space:nowrap;
+              " onmouseover="this.style.borderColor='#6E40C9';this.style.color='#A371F7'" onmouseout="this.style.borderColor='#30363D';this.style.color='#C9D1D9'">
+                🍎 iPhone
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOA VISTA (SCPC) -->
+        <div style="
+          background: #0D1117;
+          border: 1px solid #21262D;
+          border-radius: 12px;
+          padding: 18px 20px;
+          margin-bottom: 20px;
+          transition: border-color 180ms;
+        " onmouseover="this.style.borderColor='#30363D'" onmouseout="this.style.borderColor='#21262D'">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+            <div style="display:flex; align-items:center; gap:14px;">
+              <div style="
+                width:44px; height:44px; border-radius:10px;
+                background: linear-gradient(135deg,#2A1A1A,#C62828);
+                display:flex; align-items:center; justify-content:center;
+                font-size:1.2rem; flex-shrink:0;
+              ">🏦</div>
+              <div>
+                <p style="font-family:'Nunito',sans-serif;font-weight:800;font-size:0.95rem;color:#E6EDF3;margin-bottom:2px;">Boa Vista (SCPC)</p>
+                <p style="font-size:0.72rem;color:#6E7681;">Acesse restrições e score no SCPC</p>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a href="https://app.consumidorpositivo.com.br/login?_gl=1*75na41*_gcl_au*NDYzMzIwOTk0LjE3NzE3MDI1NzQ.*_ga*OTA3NTA5MDU1LjE3NzE3MDI1NzQ.*_ga_BT1VK9L6H9*czE3NzE3MDI1NzQkbzEkZzAkdDE3NzE3MDI1NzQkajYwJGwwJGgw" target="_blank" rel="noopener" style="
+                display:inline-flex; align-items:center; gap:6px;
+                background:#161B22; border:1px solid #30363D;
+                color:#C9D1D9; font-family:'Nunito',sans-serif; font-weight:700;
+                font-size:0.78rem; padding:8px 14px; border-radius:8px;
+                text-decoration:none; transition:all 180ms; white-space:nowrap;
+              " onmouseover="this.style.borderColor='#58A6FF';this.style.color='#58A6FF'" onmouseout="this.style.borderColor='#30363D';this.style.color='#C9D1D9'">
+                🌐 Site
+              </a>
+              <a href="https://play.google.com/store/apps/details?id=br.com.foursys.boavistaconsumidor&hl=pt-BR" target="_blank" rel="noopener" style="
+                display:inline-flex; align-items:center; gap:6px;
+                background:#161B22; border:1px solid #30363D;
+                color:#C9D1D9; font-family:'Nunito',sans-serif; font-weight:700;
+                font-size:0.78rem; padding:8px 14px; border-radius:8px;
+                text-decoration:none; transition:all 180ms; white-space:nowrap;
+              " onmouseover="this.style.borderColor='#3FB950';this.style.color='#3FB950'" onmouseout="this.style.borderColor='#30363D';this.style.color='#C9D1D9'">
+                🤖 Android
+              </a>
+              <a href="https://apps.apple.com/br/app/consumidor-positivo/id1482315306" target="_blank" rel="noopener" style="
+                display:inline-flex; align-items:center; gap:6px;
+                background:#161B22; border:1px solid #30363D;
+                color:#C9D1D9; font-family:'Nunito',sans-serif; font-weight:700;
+                font-size:0.78rem; padding:8px 14px; border-radius:8px;
+                text-decoration:none; transition:all 180ms; white-space:nowrap;
+              " onmouseover="this.style.borderColor='#6E40C9';this.style.color='#A371F7'" onmouseout="this.style.borderColor='#30363D';this.style.color='#C9D1D9'">
+                🍎 iPhone
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout" style="margin-top:4px">
+          <strong>💡 Dica:</strong> Verifique os três birôs — uma empresa pode ter negativado em um e não nos outros.
+          Guarde os prints de todos com data visível para usar como prova na ação.
+        </div>
+
+      </div>
+    `,
+  },
+  {
+    id: 4,
+    titulo: 'Como Ajuizar a Ação Gratuitamente',
+    subtitulo: 'Aula 4 · Ação Judicial',
+    duracao: '35 min',
+    tag: '⚖️ Ação Judicial',
+    descricao: 'Descubra como entrar com ação no Juizado Especial Cível (JEC) sem pagar nada e sem precisar de advogado — e como calcular o valor da indenização por dano moral.',
+    conteudo: `
+      <div class="lesson-content">
+        <h3>⚖️ Juizado Especial Cível — Sua arma gratuita</h3>
+        <p>O Juizado Especial Cível (popularmente chamado de "Pequenas Causas") permite que qualquer cidadão entre com ação judicial <strong style="color:#58A6FF">sem advogado e sem pagar custas</strong> para causas até 20 salários mínimos.</p>
+
+        <div class="callout callout--success">
+          <strong>✅ Gratuito até 20 salários mínimos:</strong> Em 2025, isso representa aproximadamente R$ 28.240,00. Danos morais por negativação indevida costumam ficar entre R$ 3.000 e R$ 15.000.
+        </div>
+
+        <h3>📝 Passo a passo para ajuizar</h3>
+
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <h4>Tente a via extrajudicial primeiro</h4>
+              <p>Envie reclamação no consumidor.gov.br ou procon.org.br. Isso demonstra boa-fé, acelera o processo e muitas vezes resolve sem precisar de ação.</p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <h4>Localize o Juizado mais próximo</h4>
+              <p>Acesse tjsp.jus.br (ou o TJ do seu estado) e busque pelo JEC da sua comarca. Você pode protocolar fisicamente ou online na maioria dos estados.</p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <h4>Preencha o formulário de petição</h4>
+              <p>Identifique: seu nome e CPF, empresa ré (CNPJ), fato (negativação indevida/prescrita), fundamento legal (CDC, STJ) e pedido (exclusão + indenização por dano moral).</p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <h4>Anexe os documentos da Aula 2 e 3</h4>
+              <p>RG, CPF, comprovante de residência, print do Serasa com a negativação, declaração de hipossuficiência (gerada no ato pelo próprio cartório do JEC).</p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">5</div>
+            <div class="step-body">
+              <h4>Aguarde a audiência de conciliação</h4>
+              <p>Geralmente ocorre em 30 a 90 dias. Na maioria dos casos, a empresa propõe acordo antes da audiência — especialmente em casos de negativação prescrita.</p>
+            </div>
+          </div>
+        </div>
+
+          <div class="step-item">
+            <div class="step-num">6</div>
+            <div class="step-body">
+              <h4>Ajuizamento Online</h4>
+              <p>Alguns municipios do estado permitem fazer o ajuizamento de forma 100% online, pesquise por TJ+ Estado em que você reside e procure por Ajuizamento eletronico.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout--warn" style="margin-top:20px">
+          <strong>⚠️ Guarde TODAS as provas:</strong> Print com data, e-mails, protocolos de atendimento. Quanto mais documentado, maior a chance de ganhar e maior o valor da indenização.
+        </div>
+      </div>
+    `,
+  },
+  {
+    id: 5,
+    titulo: 'Como Aumentar o Score',
+    subtitulo: 'Aula 5 · Score & Crédito',
+    duracao: '28 min',
+    tag: '📈 Score',
+    descricao: 'Após limpar seu nome, aplique estratégias comprovadas para aumentar seu score rapidamente e se qualificar para crédito, financiamentos e cartões.',
+    conteudo: `
+      <div class="lesson-content">
+        <h3>📈 Como o Score funciona</h3>
+        <p>O score de crédito (pontuação de 0 a 1000) é calculado por algoritmos que consideram seu histórico financeiro. Cada birô tem seu próprio cálculo, mas os fatores principais são:</p>
+
+        <ul>
+          <li><strong style="color:#58A6FF">Histórico de pagamentos (35%):</strong> Pagar contas em dia é o fator mais importante</li>
+          <li><strong style="color:#58A6FF">Tempo de relacionamento (15%):</strong> Contas e contratos mais antigos valorizam mais</li>
+          <li><strong style="color:#58A6FF">Utilização de crédito (30%):</strong> Usar menos de 30% do seu limite disponível</li>
+          <li><strong style="color:#58A6FF">Diversidade de produtos (10%):</strong> Mix de crédito (cartão + financiamento + conta)</li>
+          <li><strong style="color:#58A6FF">Novas solicitações (10%):</strong> Muitas consultas ao CPF em pouco tempo reduzem o score</li>
+        </ul>
+
+        <h3>📌 Dica adicional: verifique consultas registradas no seu CPF</h3>
+        <p>As consultas realizadas por empresas ao seu CPF também podem impactar sua pontuação de crédito, especialmente quando ocorrem em grande volume em curto período. <br> Por isso, é importante:</p>
+
+        <ul>
+          <li><strong style="color:#58A6FF">Consultar seu histórico de consultas</strong></li>
+          <li><strong style="color:#58A6FF">Verificar se todas foram realmente autorizadas</strong></li>
+          <li><strong style="color:#58A6FF">Identificar possíveis inconsistências</strong></li>
+        </ul>
+
+        <h3>Quando é possível solicitar análise?</h3>
+        <p>Se houver indícios de consulta indevida ou não reconhecida, o consumidor pode solicitar esclarecimentos junto ao birô de crédito responsável. <br> Em alguns casos, é possível formalizar a solicitação por escrito, enviando correspondência com:</p>
+
+        <ul>
+          <li><strong style="color:#58A6FF">Cópia de documento de identificação</strong></li>
+          <li><strong style="color:#58A6FF">CPF</strong></li>
+          <li><strong style="color:#58A6FF">Descrição da consulta questionada</strong></li>
+          <li><strong style="color:#58A6FF">Pedido de apuração da legitimidade</strong></li>
+        </ul>
+        <p>O envio pode ser feito pelos canais oficiais do próprio órgão.</p>
+
+        <p>Para entender melhor como funciona a contestação de informações, consulte as orientações oficiais da própria Serasa:</p>
+
+    <a href="https://www.serasa.com.br/ajuda/consulta-de-cpf-e-cnpj/como-excluir-consultas-ao-meu-cpf/" target="_blank" rel="noopener noreferrer" class="btn-serasa">
+    <div class="btn-serasa__icon">📊</div>
+    <div class="btn-serasa__text">
+    <span class="btn-serasa__label">Acessar agora</span>
+    <span class="btn-serasa__name">Serasa</span>
+    </div>
+    <span class="btn-serasa__arrow">→</span>
+    </a>
+
+
+        <div class="callout callout--success">
+          <strong>✅ Meta realista:</strong> Quem estava com nome sujo pode sair de 100 pts para 600+ pts em 6 meses seguindo as estratégias desta aula.
+        </div>
+
+        <h3>🚀 Estratégias para subir rápido</h3>
+
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <h4>Cadastre-se no Serasa Cadastro Positivo</h4>
+              <p>O Cadastro Positivo registra seus pagamentos em dia — cada conta paga pontualmente aumenta automaticamente seu score. Acesse serasa.com.br e ative gratuitamente.</p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <h4>Abra uma conta digital com histórico</h4>
+              <p>Nubank, Inter, C6 Bank aprovam contas mesmo negativados. Use a conta, pague contas por ela e crie histórico financeiro positivo imediatamente.</p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <h4>Solicite um cartão com limite baixo</h4>
+              <p>Cartões pré-pagos ou com limite de R$ 200-500 e uso de até 30% do limite constroem histórico positivo rapidamente. Pague sempre o total da fatura.</p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <h4>Pague contas fixas no CPF</h4>
+              <p>Luz, água, internet e streaming associados ao seu CPF e pagos em dia são registrados positivamente nos birôs. Mude a titularidade para seu nome.</p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">5</div>
+            <div class="step-body">
+              <h4>Evite múltiplas consultas ao CPF</h4>
+              <p>Cada pedido de crédito gera uma "consulta" que reduz temporariamente seu score. Espaçe solicitações de crédito em pelo menos 90 dias.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout" style="margin-top:20px">
+          <strong>🎯 Resultado esperado:</strong> Seguindo todas as práticas desta aula, em 3 a 6 meses você estará elegível para financiamentos, empréstimos com taxas melhores e cartões de crédito convencionais.
+        </div>
+      </div>
+
+    `,
+  },
+];
+
+
+/* ============================================================
+   ESTADO DA APLICAÇÃO
+   ============================================================ */
+const STATE = {
+  aulaAtual:    0,
+  concluidas:   JSON.parse(localStorage.getItem('aulas_concluidas') || '[]'),
+  userName:     localStorage.getItem('user_name') || 'Aluno',
+};
+
+function salvarEstado() {
+  localStorage.setItem('aulas_concluidas', JSON.stringify(STATE.concluidas));
+}
+
+
+/* ============================================================
+   INICIALIZAÇÃO
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  // Pega nome da URL ou localStorage
+  const params = new URLSearchParams(window.location.search);
+  const nomeParam = params.get('nome');
+  if (nomeParam) {
+    STATE.userName = decodeURIComponent(nomeParam);
+    localStorage.setItem('user_name', STATE.userName);
+  }
+
+  // Renderiza UI
+  document.getElementById('user-name').textContent = STATE.userName;
+  document.getElementById('user-avatar').textContent = STATE.userName.charAt(0).toUpperCase();
+
+  renderSidebar();
+  renderAula(STATE.aulaAtual);
+  atualizarProgresso();
+
+  // Mobile: toggle sidebar
+  document.getElementById('sidebar-toggle').addEventListener('click', () => {
+    document.getElementById('sidebar').classList.toggle('open');
+  });
+
+  // Fechar sidebar ao clicar fora
+  document.addEventListener('click', e => {
+    const sidebar = document.getElementById('sidebar');
+    const toggle  = document.getElementById('sidebar-toggle');
+    if (window.innerWidth <= 900 && !sidebar.contains(e.target) && !toggle.contains(e.target)) {
+      sidebar.classList.remove('open');
+    }
+  });
+});
+
+
+/* ============================================================
+   RENDERIZAR SIDEBAR
+   ============================================================ */
+function renderSidebar() {
+  const list = document.getElementById('lesson-list');
+  list.innerHTML = AULAS.map((aula, idx) => {
+    const concluida = STATE.concluidas.includes(aula.id);
+    const ativa     = idx === STATE.aulaAtual;
+    return `
+      <div class="lesson-item ${ativa ? 'active' : ''} ${concluida ? 'completed' : ''}"
+           role="listitem"
+           data-idx="${idx}"
+           tabindex="0"
+           aria-current="${ativa ? 'page' : 'false'}">
+        <div class="lesson-num">${concluida ? '✓' : aula.id}</div>
+        <div class="lesson-info">
+          <p class="lesson-name">Aula ${aula.id}: ${aula.titulo.split('—')[1]?.trim() || aula.titulo}</p>
+          <p class="lesson-meta">⏱ ${aula.duracao}</p>
+        </div>
+        <span class="lesson-status">${concluida ? '✅' : ativa ? '▶' : ''}</span>
+      </div>
+    `;
+  }).join('');
+
+  // Bind cliques
+  list.querySelectorAll('.lesson-item').forEach(item => {
+    item.addEventListener('click', () => irParaAula(parseInt(item.dataset.idx)));
+    item.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        irParaAula(parseInt(item.dataset.idx));
+      }
+    });
+  });
+}
+
+
+/* ============================================================
+   RENDERIZAR AULA
+   ============================================================ */
+function renderAula(idx) {
+  const aula    = AULAS[idx];
+  const concluida = STATE.concluidas.includes(aula.id);
+  const main    = document.getElementById('lesson-view');
+
+  main.innerHTML = `
+    <div class="content-area">
+
+      <!-- Breadcrumb -->
+      <div class="breadcrumb">
+        <span>Módulo 1</span>
+        <span class="sep">›</span>
+        <span class="current">${aula.subtitulo}</span>
+      </div>
+
+      <!-- Header da aula -->
+      <div class="lesson-header">
+        <span class="lesson-tag">${aula.tag}</span>
+        <h2 class="lesson-title">${aula.titulo}</h2>
+        <p class="lesson-desc">${aula.descricao}</p>
+      </div>
+
+
+      <!-- Conteúdo textual da aula -->
+      ${aula.conteudo}
+
+      <!-- Botão marcar como concluída -->
+      <button class="complete-btn ${concluida ? 'done' : ''}" id="complete-btn"
+              onclick="concluirAula(${aula.id})">
+        ${concluida ? '✅ Aula já concluída!' : '✓ Marcar aula como concluída'}
+      </button>
+
+      <!-- Navegação entre aulas -->
+      <div class="lesson-nav">
+        <button class="nav-btn" id="prev-btn"
+                onclick="irParaAula(${idx - 1})"
+                ${idx === 0 ? 'disabled' : ''}>
+          ← Aula anterior
+        </button>
+        <span style="font-size:0.75rem; color:#6E7681; font-family:'Nunito',sans-serif; font-weight:600;">
+          ${idx + 1} / ${AULAS.length}
+        </span>
+        <button class="nav-btn nav-btn--next" id="next-btn"
+                onclick="irParaAula(${idx + 1})"
+                ${idx === AULAS.length - 1 ? 'disabled' : ''}>
+          Próxima aula →
+        </button>
+      </div>
+
+    </div>
+  `;
+
+  // Bind checkboxes de documentos (aula 2)
+  main.querySelectorAll('.doc-check').forEach(btn => {
+    const item = btn.closest('.doc-item');
+    const key  = 'doc_' + item.dataset.doc;
+    if (localStorage.getItem(key)) item.classList.add('checked');
+    btn.addEventListener('click', () => {
+      item.classList.toggle('checked');
+      localStorage.setItem(key, item.classList.contains('checked') ? '1' : '');
+    });
+  });
+
+  // Scroll suave para o topo do conteúdo
+  document.getElementById('main').scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+
+/* ============================================================
+   NAVEGAR ENTRE AULAS
+   ============================================================ */
+function irParaAula(idx) {
+  if (idx < 0 || idx >= AULAS.length) return;
+  STATE.aulaAtual = idx;
+  renderAula(idx);
+  renderSidebar();
+
+  // Fecha sidebar em mobile
+  if (window.innerWidth <= 900) {
+    document.getElementById('sidebar').classList.remove('open');
+  }
+}
+
+
+/* ============================================================
+   CONCLUIR AULA
+   ============================================================ */
+function concluirAula(aulaId) {
+  if (!STATE.concluidas.includes(aulaId)) {
+    STATE.concluidas.push(aulaId);
+    salvarEstado();
+  }
+  atualizarProgresso();
+  renderSidebar();
+
+  // Atualiza botão
+  const btn = document.getElementById('complete-btn');
+  if (btn) {
+    btn.classList.add('done');
+    btn.textContent = '✅ Aula já concluída!';
+  }
+
+  // Auto avança para próxima (com delay)
+  if (STATE.aulaAtual < AULAS.length - 1) {
+    setTimeout(() => irParaAula(STATE.aulaAtual + 1), 600);
+  }
+}
+
+
+/* ============================================================
+   ATUALIZAR PROGRESSO
+   ============================================================ */
+function atualizarProgresso() {
+  const total  = AULAS.length;
+  const feitas = STATE.concluidas.length;
+  const pct    = Math.round((feitas / total) * 100);
+
+  document.getElementById('prog-bar').style.width = pct + '%';
+  document.getElementById('prog-text').textContent = pct + '% concluído';
+  document.getElementById('sidebar-prog-text').textContent = `${feitas} / ${total} aulas`;
+  document.getElementById('stat-done').textContent = feitas;
+  document.getElementById('stat-pct').textContent = pct + '%';
+}
+
+
+
+</script>
+</body>
+</html>
